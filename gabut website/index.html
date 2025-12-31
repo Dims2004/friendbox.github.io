@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FriendBox - Kirim Pesan Rahasia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">📦</div>
+                <h1 class="logo-text">Friend<span>Box</span></h1>
+            </div>
+            <p class="tagline">Kirim pesan rahasia untuk temanmu!</p>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <h2><i class="fas fa-lock"></i> Pesan Anda Aman dengan Kami</h2>
+                    <p>Kirim pesan rahasia, gambar, atau video yang hanya bisa dilihat oleh pemilik website. Tidak ada yang lain yang bisa melihatnya!</p>
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i> Privasi Terjaga
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-box">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="message-form">
+                <h2><i class="fas fa-pencil-alt"></i> Tulis Pesanmu</h2>
+                
+                <div class="media-selector">
+                    <button class="media-btn active" data-type="text">
+                        <i class="fas fa-font"></i> Teks
+                    </button>
+                    <button class="media-btn" data-type="image">
+                        <i class="fas fa-image"></i> Gambar
+                    </button>
+                    <button class="media-btn" data-type="video">
+                        <i class="fas fa-video"></i> Video
+                    </button>
+                </div>
+
+                <div class="form-content">
+                    <!-- Teks Form -->
+                    <div class="form-type active" id="text-form">
+                        <div class="form-group">
+                            <label for="sender-name"><i class="fas fa-user"></i> Nama Anda (Opsional)</label>
+                            <input type="text" id="sender-name" placeholder="Masukkan nama Anda...">
+                        </div>
+                        <div class="form-group">
+                            <label for="message-text"><i class="fas fa-comment-dots"></i> Pesan Rahasia</label>
+                            <textarea id="message-text" placeholder="Tulis pesan rahasiamu di sini..." rows="6"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Gambar Form -->
+                    <div class="form-type" id="image-form">
+                        <div class="form-group">
+                            <label for="image-url"><i class="fas fa-link"></i> URL Gambar</label>
+                            <input type="text" id="image-url" placeholder="Masukkan URL gambar...">
+                            <p class="form-hint">Contoh: https://example.com/gambar.jpg</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="image-caption"><i class="fas fa-font"></i> Keterangan Gambar (Opsional)</label>
+                            <textarea id="image-caption" placeholder="Tambahkan keterangan untuk gambar ini..." rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Video Form -->
+                    <div class="form-type" id="video-form">
+                        <div class="form-group">
+                            <label for="video-url"><i class="fas fa-link"></i> URL Video</label>
+                            <input type="text" id="video-url" placeholder="Masukkan URL video (YouTube, Vimeo, dll)...">
+                            <p class="form-hint">Contoh: https://youtube.com/watch?v=...</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="video-caption"><i class="fas fa-font"></i> Keterangan Video (Opsional)</label>
+                            <textarea id="video-caption" placeholder="Tambahkan keterangan untuk video ini..." rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-key"></i> Password Pengirim (Opsional)</label>
+                        <input type="password" id="password" placeholder="Password untuk mengedit/hapus pesan nanti...">
+                        <p class="form-hint">Simpan password jika ingin menghapus pesan Anda nanti</p>
+                    </div>
+
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i> Kirim Pesan <span class="send-icon">🌤</span>
+                    </button>
+                    
+                    <div class="admin-link">
+                        <p><i class="fas fa-user-shield"></i> Hanya pemilik website yang bisa melihat semua pesan.</p>
+                        <a href="admin/admin.html" class="admin-btn" target="_blank">Panel Admin</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2><i class="fas fa-star"></i> Kenapa FriendBox?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <h3>Privasi Total</h3>
+                        <p>Hanya Anda yang bisa melihat pesan yang dikirim. Tidak ada orang lain yang memiliki akses.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </div>
+                        <h3>Multi Media</h3>
+                        <p>Mendukung pesan teks, gambar, dan video. Kirim apa saja yang ingin Anda sampaikan.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Mudah Digunakan</h3>
+                        <p>Antarmuka sederhana dan intuitif. Kirim pesan hanya dalam beberapa detik.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>FriendBox &copy; 2023 - Dibuat dengan <i class="fas fa-heart"></i> untuk berbagi pesan rahasia</p>
+            <p class="footer-note">Semua pesan hanya dapat dilihat oleh pemilik website.</p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="notification-text">Pesan berhasil dikirim!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

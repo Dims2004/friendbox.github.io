@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FriendBox - Panel Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            background: linear-gradient(to right, #2d3436 0%, #636e72 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        
+        .admin-header h1 {
+            font-size: 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .admin-header h1 i {
+            margin-right: 20px;
+            color: #ffde59;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffde59;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .admin-controls {
+            padding: 40px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .control-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .btn-export {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+        }
+        
+        .btn-delete-all {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .btn-back {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .messages-container {
+            padding: 40px;
+        }
+        
+        .messages-container h2 {
+            font-size: 2.2rem;
+            color: #2d3436;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .messages-container h2 i {
+            margin-right: 15px;
+            color: #6a11cb;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            border: 2px solid #6a11cb;
+            background-color: transparent;
+            color: #6a11cb;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        .filter-btn:hover:not(.active) {
+            background-color: rgba(106, 17, 203, 0.1);
+        }
+        
+        .messages-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+        
+        .message-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .message-type {
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .type-text {
+            background-color: #6a11cb;
+        }
+        
+        .type-image {
+            background-color: #00b09b;
+        }
+        
+        .type-video {
+            background-color: #ff416c;
+        }
+        
+        .message-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .message-sender {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3436;
+            font-size: 1.2rem;
+        }
+        
+        .message-content {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .message-image, .message-video {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+        
+        .message-video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .message-video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .message-caption {
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #dee2e6;
+        }
+        
+        .message-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .action-btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-delete {
+            background-color: #ffebee;
+            color: #ff416c;
+        }
+        
+        .btn-delete:hover {
+            background-color: #ffcdd2;
+        }
+        
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            color: #dee2e6;
+        }
+        
+        .empty-state h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #adb5bd;
+        }
+        
+        .password-prompt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+        
+        .password-box {
+            background-color: white;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .password-box h3 {
+            margin-bottom: 30px;
+            color: #2d3436;
+            font-size: 1.8rem;
+        }
+        
+        .password-box input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .password-box .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .password-box button {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        .password-box button:hover {
+            transform: translateY(-3px);
+        }
+        
+        .admin-footer {
+            background-color: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-user-shield"></i> FriendBox - Panel Admin</h1>
+            <p>Hanya Anda yang dapat melihat pesan-pesan rahasia ini</p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-messages">0</div>
+                    <div class="stat-label">Total Pesan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="text-messages">0</div>
+                    <div class="stat-label">Pesan Teks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="image-messages">0</div>
+                    <div class="stat-label">Pesan Gambar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="video-messages">0</div>
+                    <div class="stat-label">Pesan Video</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-controls">
+            <button class="control-btn btn-export" id="export-btn">
+                <i class="fas fa-download"></i> Ekspor Semua Pesan
+            </button>
+            
+            <button class="control-btn btn-delete-all" id="delete-all-btn">
+                <i class="fas fa-trash-alt"></i> Hapus Semua Pesan
+            </button>
+            
+            <a href="../index.html" class="control-btn btn-back">
+                <i class="fas fa-arrow-left"></i> Kembali ke FriendBox
+            </a>
+        </div>
+        
+        <div class="messages-container">
+            <h2><i class="fas fa-inbox"></i> Semua Pesan Rahasia</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="text">Teks</button>
+                <button class="filter-btn" data-filter="image">Gambar</button>
+                <button class="filter-btn" data-filter="video">Video</button>
+            </div>
+            
+            <div class="messages-list" id="messages-list">
+                <!-- Messages will be loaded here -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Belum ada pesan rahasia</h3>
+                    <p>Semua pesan yang dikirim akan muncul di sini.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-footer">
+            <p>FriendBox Admin Panel &copy; 2023 - Hak akses terbatas hanya untuk Anda</p>
+            <p><i class="fas fa-lock"></i> Semua pesan aman dan hanya dapat diakses melalui panel ini</p>
+        </div>
+    </div>
+    
+    <!-- Password Prompt -->
+    <div class="password-prompt" id="password-prompt">
+        <div class="password-box">
+            <h3><i class="fas fa-key"></i> Masukkan Password Admin</h3>
+            <p>Untuk menghapus semua pesan, masukkan password admin:</p>
+            <input type="password" id="admin-password" placeholder="Password admin...">
+            <div class="buttons">
+                <button class="btn-cancel" id="cancel-btn">Batal</button>
+                <button class="btn-submit" id="confirm-delete-btn">Hapus Semua</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../script.js"></script>
+    <script>
+        // Admin Panel JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const messagesList = document.getElementById('messages-list');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const deleteAllBtn = document.getElementById('delete-all-btn');
+            const passwordPrompt = document.getElementById('password-prompt');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+            const adminPassword = document.getElementById('admin-password');
+            
+            // Admin password (default: "friendbox123")
+            // In a real implementation, this should be stored securely on a server
+            const ADMIN_PASSWORD = "friendbox123";
+            
+            let currentFilter = 'all';
+            let messages = [];
+            
+            // Load messages from localStorage
+            function loadMessages() {
+                const storedMessages = localStorage.getItem('friendbox_messages');
+                messages = storedMessages ? JSON.parse(storedMessages) : [];
+                
+                updateStats();
+                renderMessages();
+            }
+            
+            // Update statistics
+            function updateStats() {
+                const totalMessages = messages.length;
+                const textMessages = messages.filter(m => m.type === 'text').length;
+                const imageMessages = messages.filter(m => m.type === 'image').length;
+                const videoMessages = messages.filter(m => m.type === 'video').length;
+                
+                document.getElementById('total-messages').textContent = totalMessages;
+                document.getElementById('text-messages').textContent = textMessages;
+                document.getElementById('image-messages').textContent = imageMessages;
+                document.getElementById('video-messages').textContent = videoMessages;
+                
+                // Show/hide empty state
+                const emptyState = document.getElementById('empty-state');
+                if (totalMessages === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+            
+            // Render messages based on filter
+            function renderMessages() {
+                const filteredMessages = currentFilter === 'all' 
+                    ? messages 
+                    : messages.filter(m => m.type === currentFilter);
+                
+                messagesList.innerHTML = '';
+                
+                if (filteredMessages.length === 0) {
+                    const emptyState = document.createElement('div');
+                    emptyState.className = 'empty-state';
+                    emptyState.innerHTML = `
+                        <i class="fas fa-inbox"></i>
+                        <h3>Tidak ada pesan ${currentFilter === 'all' ? '' : currentFilter}</h3>
+                        <p>${currentFilter === 'all' ? 'Belum ada pesan rahasia yang dikirim.' : `Tidak ada pesan dengan tipe ${currentFilter}.`}</p>
+                    `;
+                    messagesList.appendChild(emptyState);
+                    return;
+                }
+                
+                // Sort by latest first
+                filteredMessages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                filteredMessages.forEach(message => {
+                    const messageCard = createMessageCard(message);
+                    messagesList.appendChild(messageCard);
+                });
+            }
+            
+            // Create message card element
+            function createMessageCard(message) {
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                card.dataset.id = message.id;
+                
+                const date = new Date(message.timestamp);
+                const formattedDate = date.toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let contentHTML = '';
+                
+                if (message.type === 'text') {
+                    contentHTML = `
+                        <div class="message-content">${message.content.replace(/\n/g, '<br>')}</div>
+                    `;
+                } else if (message.type === 'image') {
+                    contentHTML = `
+                        <img src="${message.url}" alt="Gambar dari ${message.sender}" class="message-image" onerror="this.src='https://via.placeholder.com/600x400/6a11cb/ffffff?text=Gambar+Tidak+Dapat+Dimuat'">
+                        ${message.caption ? `<div class="message-caption">${message.caption}</div>` : ''}
+                    `;
+                } else if (message.type === 'video') {
+                    // Check if it's a YouTube URL
+                    let videoHTML = '';
+                    if (message.url.includes('youtube.com') || message.url.includes('youtu.be')) {
+                        const videoId = extractYouTubeId(message.url);
+                        if (videoId) {
+                            videoHTML = `
+                                <div class="message-video-container">
+                                    <iframe src="https://www.youtube.com/embed/${videoId}" 
+                                            frameborder="0" 
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                            allowfullscreen>
+                                    </iframe>
+                                </div>
+                            `;
+                        } else {
+                            videoHTML = `<p><a href="${message.url}" target="_blank">Tautan Video</a></p>`;
+                        }
+                    } else {
+                        videoHTML = `
+                            <div class="message-video-container">
+                                <video controls class="message-video">
+                                    <source src="${message.url}" type="video/mp4">
+                                    Browser Anda tidak mendukung tag video.
+                                </video>
+                            </div>
+                        `;
+                    }
+                    
+                    contentHTML = videoHTML + (message.caption ? `<div class="message-caption">${message.caption}</div>` : '');
+                }
+                
+                card.innerHTML = `
+                    <div class="message-header">
+                        <div class="message-type type-${message.type}">${message.type === 'text' ? 'Teks' : message.type === 'image' ? 'Gambar' : 'Video'}</div>
+                        <div class="message-date">${formattedDate}</div>
+                    </div>
+                    <div class="message-sender">
+                        <i class="fas fa-user"></i> ${message.sender}
+                    </div>
+                    ${contentHTML}
+                    <div class="message-actions">
+                        <button class="action-btn btn-delete" data-id="${message.id}">
+                            <i class="fas fa-trash-alt"></i> Hapus
+                        </button>
+                    </div>
+                `;
+                
+                // Add delete functionality
+                const deleteBtn = card.querySelector('.btn-delete');
+                deleteBtn.addEventListener('click', function() {
+                    const messageId = parseInt(this.dataset.id);
+                    deleteMessage(messageId);
+                });
+                
+                return card;
+            }
+            
+            // Extract YouTube video ID from URL
+            function extractYouTubeId(url) {
+                const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+                const match = url.match(regExp);
+                return (match && match[7].length === 11) ? match[7] : null;
+            }
+            
+            // Delete a single message
+            function deleteMessage(id) {
+                if (confirm('Apakah Anda yakin ingin menghapus pesan ini?')) {
+                    messages = messages.filter(m => m.id !== id);
+                    localStorage.setItem('friendbox_messages', JSON.stringify(messages));
+                    loadMessages();
+                    showNotification('Pesan berhasil dihapus!', 'success');
+                }
+            }
+            
+            // Export all messages as JSON
+            exportBtn.addEventListener('click', function() {
+                const dataStr = JSON.stringify(messages, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `friendbox-messages-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('Pesan berhasil diekspor!', 'success');
+            });
+            
+            // Delete all messages
+            deleteAllBtn.addEventListener('click', function() {
+                if (messages.length === 0) {
+                    alert('Tidak ada pesan untuk dihapus.');
+                    return;
+                }
+                
+                passwordPrompt.style.display = 'flex';
+            });
+            
+            cancelBtn.addEventListener('click', function() {
+                passwordPrompt.style.display = 'none';
+                adminPassword.value = '';
+            });
+            
+            confirmDeleteBtn.addEventListener('click', function() {
+                if (adminPassword.value === ADMIN_PASSWORD) {
+                    messages = [];
+                    localStorage.setItem('friendbox_messages', JSON.stringify([]));
+                    passwordPrompt.style.display = 'none';
+                    adminPassword.value = '';
+                    loadMessages();
+                    showNotification('Semua pesan berhasil dihapus!', 'success');
+                } else {
+                    alert('Password admin salah!');
+                    adminPassword.value = '';
+                    adminPassword.focus();
+                }
+            });
+            
+            // Filter messages
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentFilter = this.dataset.filter;
+                    renderMessages();
+                });
+            });
+            
+            // Show notification function
+            function showNotification(message, type = 'success') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = 'notification show';
+                notification.style.position = 'fixed';
+                notification.style.top = '30px';
+                notification.style.right = '30px';
+                notification.style.background = type === 'success' 
+                    ? 'linear-gradient(to right, #00b09b, #96c93d)' 
+                    : 'linear-gradient(to right, #ff416c, #ff4b2b)';
+                notification.style.color = 'white';
+                notification.style.padding = '20px 30px';
+                notification.style.borderRadius = '12px';
+                notification.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.2)';
+                notification.style.zIndex = '1000';
+                notification.style.display = 'flex';
+                notification.style.alignItems = 'center';
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}" style="margin-right: 15px; font-size: 1.8rem;"></i>
+                    <span style="font-size: 1.1rem; font-weight: 600;">${message}</span>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Load messages on page load
+            loadMessages();
+        });
+    </script>
+</body>
+</html>

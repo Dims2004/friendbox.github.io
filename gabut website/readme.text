@@ -1,0 +1,52 @@
+FRIENDBOX - WEBSITE KIRIM PESAN RAHASIA
+
+Deskripsi:
+Website FriendBox memungkinkan pengunjung mengirim pesan rahasia, gambar, atau video yang hanya dapat dilihat oleh Anda sebagai pemilik website. Semua data disimpan di browser pengguna (localStorage) dan dapat diakses melalui panel admin.
+
+Struktur File:
+friendbox-website/
+├── index.html          (Halaman utama untuk mengirim pesan)
+├── style.css           (Stylesheet untuk tampilan)
+├── script.js           (JavaScript untuk fungsi utama)
+├── admin/
+│   └── admin.html      (Panel admin untuk melihat semua pesan)
+├── data/               (Folder untuk data pesan)
+│   └── messages.json   (File JSON untuk menyimpan pesan)
+└── README.txt          (File dokumentasi ini)
+
+Cara Menggunakan:
+
+1. Buka file index.html di browser untuk melihat halaman utama.
+2. Pengunjung dapat memilih jenis pesan (teks, gambar, atau video).
+3. Setelah mengisi formulir, pengunjung dapat mengirim pesan.
+4. Semua pesan akan disimpan di localStorage browser.
+5. Hanya Anda yang dapat melihat semua pesan dengan mengakses panel admin:
+   - Buka file admin/admin.html di browser
+   - Password admin default: "friendbox123"
+   - Di panel admin, Anda dapat melihat, menyaring, mengekspor, atau menghapus pesan.
+
+Fitur:
+- Kirim pesan teks, gambar, atau video
+- Hanya pemilik website yang bisa melihat semua pesan
+- Panel admin dengan statistik dan kontrol
+- Dapat mengekspor pesan sebagai file JSON
+- Tampilan responsif dan menarik
+- Privasi terjamin (data disimpan lokal)
+
+Catatan:
+- Untuk implementasi nyata, Anda perlu menambahkan backend untuk menyimpan data secara permanen
+- Password admin sebaiknya disimpan di server, bukan di kode JavaScript
+- Untuk URL gambar/video eksternal, pastikan URL tersebut dapat diakses
+
+Cara Mengubah Password Admin:
+1. Buka file admin/admin.html
+2. Cari baris: const ADMIN_PASSWORD = "friendbox123";
+3. Ganti "friendbox123" dengan password yang Anda inginkan
+4. Simpan file
+
+Untuk mengimplementasikan backend di masa depan:
+- Anda bisa menggunakan Firebase, PHP+MySQL, atau Node.js
+- Data akan disimpan di database, bukan localStorage
+- Sistem login yang lebih aman untuk admin
+
+Dibuat dengan ❤️ untuk berbagi pesan rahasia
